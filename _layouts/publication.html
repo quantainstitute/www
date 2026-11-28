@@ -1,0 +1,50 @@
+---
+layout: default
+---
+<article class="container article-container">
+  <header class="article-header">
+    <div class="meta-bar">
+      <span class="badge badge-primary">{{ page.venue | default: "Preprint" }}</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y" }}</time>
+      {% if page.area %}
+      <span class="badge">{{ page.area }}</span>
+      {% endif %}
+    </div>
+    <h1 class="article-title">{{ page.title | escape }}</h1>
+    <p class="article-author">{{ page.authors }}</p>
+    
+    <div class="pub-actions">
+      {% if page.pdf_url %}
+      <a href="{{ page.pdf_url }}" class="btn btn-primary" target="_blank" rel="noopener">Download PDF</a>
+      {% endif %}
+      {% if page.code_url %}
+      <a href="{{ page.code_url }}" class="btn btn-secondary" target="_blank" rel="noopener">Source Code</a>
+      {% endif %}
+      {% if page.arxiv_id %}
+      <a href="https://arxiv.org/abs/{{ page.arxiv_id }}" class="btn btn-outline" target="_blank" rel="noopener">arXiv:{{ page.arxiv_id }}</a>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if page.abstract %}
+  <section class="abstract-box">
+    <h2>Abstract</h2>
+    <p>{{ page.abstract }}</p>
+  </section>
+  {% endif %}
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  {% if page.bibtex %}
+  <section class="bibtex-section">
+    <h3>Citation (BibTeX)</h3>
+    <pre><code>{{ page.bibtex }}</code></pre>
+  </section>
+  {% endif %}
+
+  <footer class="article-footer">
+    <a href="{{ '/publications/' | relative_url }}" class="back-link">← Back to All Publications</a>
+  </footer>
+</article>

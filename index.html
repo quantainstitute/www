@@ -1,0 +1,131 @@
+---
+layout: default
+title: Home
+---
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-eyebrow">Independent Research Lab</span>
+      <h1 class="hero-title">Advancing the foundations of computation, data systems, and applied AI.</h1>
+      <p class="hero-subtitle">
+        QuantaInstitute conducts open-science research and builds high-performance open-source tools to solve fundamental bottlenecks in modern computing infrastructure.
+      </p>
+      <div class="hero-cta">
+        <a href="{{ '/publications/' | relative_url }}" class="btn btn-primary">Explore Publications</a>
+        <a href="{{ '/tools/' | relative_url }}" class="btn btn-secondary">Browse Open Tools</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2>Core Research Pillars</h2>
+      <p>Our work spans theoretical foundations, systems engineering, and reproducible machine intelligence.</p>
+    </div>
+    <div class="grid-3">
+      {% for area in site.data.research_areas %}
+      <div class="card pillar-card">
+        <div class="pillar-icon">
+          {% if area.icon == 'cpu' %}
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+          {% elsif area.icon == 'database' %}
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          {% else %}
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4c0 1.1-.45 2.1-1.17 2.83L12 11.66l-2.83-2.83A4 4 0 0 1 12 2z"/><path d="M12 22v-6"/><path d="M8 18h8"/><circle cx="6" cy="14" r="2"/><circle cx="18" cy="14" r="2"/></svg>
+          {% endif %}
+        </div>
+        <h3>{{ area.title }}</h3>
+        <p>{{ area.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header-flex">
+      <div>
+        <h2>Selected Publications</h2>
+        <p>Peer-reviewed papers, technical reports, and open benchmarks.</p>
+      </div>
+      <a href="{{ '/publications/' | relative_url }}" class="view-all">All publications →</a>
+    </div>
+    
+    <div class="pub-list">
+      {% assign sorted_pubs = site.publications | sort: 'date' | reverse %}
+      {% for pub in sorted_pubs limit:3 %}
+      <div class="pub-item">
+        <div class="pub-meta">
+          <span class="badge badge-primary">{{ pub.venue }}</span>
+          <span class="pub-year">{{ pub.date | date: "%Y" }}</span>
+          <span class="pub-area">{{ pub.area }}</span>
+        </div>
+        <h3 class="pub-title"><a href="{{ pub.url | relative_url }}">{{ pub.title }}</a></h3>
+        <p class="pub-authors">{{ pub.authors }}</p>
+        <div class="pub-item-links">
+          <a href="{{ pub.url | relative_url }}">Abstract &amp; Details</a>
+          {% if pub.pdf_url %}<span>•</span><a href="{{ pub.pdf_url }}">PDF</a>{% endif %}
+          {% if pub.code_url %}<span>•</span><a href="{{ pub.code_url }}">Code</a>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header-flex">
+      <div>
+        <h2>Open-Source Tools</h2>
+        <p>Production-ready libraries, engines, and frameworks maintained by our team.</p>
+      </div>
+      <a href="{{ '/tools/' | relative_url }}" class="view-all">All tools →</a>
+    </div>
+    
+    <div class="grid-3">
+      {% for tool in site.tools limit:3 %}
+      <div class="card tool-card">
+        <div class="tool-header">
+          <span class="badge">{{ tool.language }}</span>
+          <span class="tool-version">{{ tool.version }}</span>
+        </div>
+        <h3><a href="{{ tool.url | relative_url }}">{{ tool.title }}</a></h3>
+        <p>{{ tool.tagline }}</p>
+        <div class="tool-footer">
+          <a href="{{ tool.url | relative_url }}" class="text-link">Documentation &amp; Specs →</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header-flex">
+      <div>
+        <h2>Research Notes &amp; Essays</h2>
+        <p>Technical deep-dives, engineering retrospectives, and lab updates.</p>
+      </div>
+      <a href="{{ '/blog/' | relative_url }}" class="view-all">Read the blog →</a>
+    </div>
+    
+    <div class="grid-2">
+      {% for post in site.posts limit:2 %}
+      <article class="card post-card">
+        <div class="meta-bar">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+          {% if post.category %}<span class="badge">{{ post.category }}</span>{% endif %}
+        </div>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p>{{ post.excerpt | strip_html | truncate: 150 }}</p>
+        <a href="{{ post.url | relative_url }}" class="text-link">Read article →</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

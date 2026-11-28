@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<article class="container article-container">
+  <header class="article-header">
+    <div class="meta-bar">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      {% if page.category %}
+      <span class="badge">{{ page.category }}</span>
+      {% endif %}
+    </div>
+    <h1 class="article-title">{{ page.title | escape }}</h1>
+    {% if page.author %}
+    <p class="article-author">By {{ page.author }}</p>
+    {% endif %}
+  </header>
+
+  <div class="prose">
+    {{ content }}
+  </div>
+  
+  <footer class="article-footer">
+    <a href="{{ '/blog/' | relative_url }}" class="back-link">← Back to Research Notes &amp; Blog</a>
+  </footer>
+</article>

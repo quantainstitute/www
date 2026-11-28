@@ -1,0 +1,28 @@
+---
+layout: page
+title: Open Tools & Software
+subtitle: Permissively licensed libraries, query engines, and runtime primitives developed at QuantaInstitute.
+permalink: /tools/
+---
+
+<div class="grid-2">
+  {% for tool in site.tools %}
+  <div class="card tool-card">
+    <div class="tool-header">
+      <span class="badge badge-accent">{{ tool.language }}</span>
+      <span class="tool-version">{{ tool.version }} • {{ tool.license }}</span>
+    </div>
+    <h3><a href="{{ tool.url | relative_url }}">{{ tool.title }}</a></h3>
+    <p>{{ tool.tagline }}</p>
+    {% if tool.install_cmd %}
+    <div class="mini-code"><code>{{ tool.install_cmd }}</code></div>
+    {% endif %}
+    <div class="tool-footer">
+      <a href="{{ tool.url | relative_url }}" class="text-link">Overview &amp; Benchmarks →</a>
+      {% if tool.repo_url %}
+      <a href="{{ tool.repo_url }}" class="text-link" target="_blank" rel="noopener">GitHub ↗</a>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>

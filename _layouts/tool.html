@@ -1,0 +1,38 @@
+---
+layout: default
+---
+<article class="container article-container">
+  <header class="article-header">
+    <div class="meta-bar">
+      <span class="badge badge-accent">{{ page.version | default: "v1.0" }}</span>
+      <span class="badge">{{ page.language | default: "Rust / Python" }}</span>
+      <span class="badge">{{ page.license | default: "Apache-2.0" }}</span>
+    </div>
+    <h1 class="article-title">{{ page.title | escape }}</h1>
+    <p class="page-subtitle">{{ page.tagline }}</p>
+    
+    <div class="pub-actions">
+      {% if page.repo_url %}
+      <a href="{{ page.repo_url }}" class="btn btn-primary" target="_blank" rel="noopener">View on GitHub</a>
+      {% endif %}
+      {% if page.docs_url %}
+      <a href="{{ page.docs_url }}" class="btn btn-secondary" target="_blank" rel="noopener">Documentation</a>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if page.install_cmd %}
+  <div class="install-box">
+    <span class="install-label">Quick Install</span>
+    <code>{{ page.install_cmd }}</code>
+  </div>
+  {% endif %}
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  <footer class="article-footer">
+    <a href="{{ '/tools/' | relative_url }}" class="back-link">← Back to Open Tools</a>
+  </footer>
+</article>

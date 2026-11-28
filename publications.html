@@ -1,0 +1,35 @@
+---
+layout: page
+title: Publications
+subtitle: Open-access papers, technical reports, and reproducible benchmarks across computation, data systems, and applied AI.
+permalink: /publications/
+---
+
+<div class="filter-bar" id="pub-filters">
+  <button class="filter-btn active" data-filter="all">All Areas</button>
+  <button class="filter-btn" data-filter="Computation">Computation</button>
+  <button class="filter-btn" data-filter="Data Systems">Data Systems</button>
+  <button class="filter-btn" data-filter="Applied AI">Applied AI</button>
+</div>
+
+<div class="pub-list" id="pub-list">
+  {% assign sorted_pubs = site.publications | sort: 'date' | reverse %}
+  {% for pub in sorted_pubs %}
+  <div class="pub-item" data-area="{{ pub.area }}">
+    <div class="pub-meta">
+      <span class="badge badge-primary">{{ pub.venue }}</span>
+      <span class="pub-year">{{ pub.date | date: "%B %Y" }}</span>
+      <span class="badge">{{ pub.area }}</span>
+    </div>
+    <h3 class="pub-title"><a href="{{ pub.url | relative_url }}">{{ pub.title }}</a></h3>
+    <p class="pub-authors">{{ pub.authors }}</p>
+    <p class="pub-excerpt">{{ pub.abstract | truncate: 220 }}</p>
+    <div class="pub-item-links">
+      <a href="{{ pub.url | relative_url }}">Paper Page</a>
+      {% if pub.pdf_url %}<span>•</span><a href="{{ pub.pdf_url }}">PDF</a>{% endif %}
+      {% if pub.code_url %}<span>•</span><a href="{{ pub.code_url }}">Code</a>{% endif %}
+      {% if pub.arxiv_id %}<span>•</span><a href="https://arxiv.org/abs/{{ pub.arxiv_id }}">arXiv</a>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>

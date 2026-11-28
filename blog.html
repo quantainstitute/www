@@ -1,0 +1,23 @@
+---
+layout: page
+title: Research Notes & Blog
+subtitle: Technical essays, systems engineering logs, and experimental findings from QuantaInstitute.
+permalink: /blog/
+---
+
+<div class="post-list">
+  {% for post in site.posts %}
+  <article class="pub-item">
+    <div class="pub-meta">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+      {% if post.category %}<span class="badge">{{ post.category }}</span>{% endif %}
+      {% if post.author %}<span class="pub-area">by {{ post.author }}</span>{% endif %}
+    </div>
+    <h3 class="pub-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+    <p class="pub-excerpt">{{ post.excerpt | strip_html | truncate: 240 }}</p>
+    <div class="pub-item-links">
+      <a href="{{ post.url | relative_url }}">Read Full Essay →</a>
+    </div>
+  </article>
+  {% endfor %}
+</div>
