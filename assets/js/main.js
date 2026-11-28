@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Mobile navigation toggle
   const toggle = document.querySelector(".nav-toggle");
   const nav = document.getElementById("site-nav");
   if (toggle && nav) {
@@ -10,7 +9,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Interactive area filter on Publications page
   const filterButtons = document.querySelectorAll("#pub-filters .filter-btn");
   const pubItems = document.querySelectorAll("#pub-list .pub-item");
 

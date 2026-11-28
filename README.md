@@ -1,26 +1,18 @@
 # QuantaInstitute Jekyll Website
 
-Official website source for **QuantaInstitute** — *Open research, tools, and publications on computation, data systems, and applied AI.*
+Official Jekyll site template for **QuantaInstitute** — *Open research, tools, and publications on computation, data systems, and applied AI.*
 
-## Structure
+## Customization Guide
 
-* `_config.yml` — Site metadata, collections (`publications`, `tools`), and plugin settings.
-* `_data/` — Navigation links (`navigation.yml`) and core research pillars (`research_areas.yml`).
-* `_publications/` — Academic papers, preprints, abstracts, and BibTeX entries.
-* `_tools/` — Open-source libraries, installation commands, and documentation links.
-* `_posts/` — Technical blog posts and research notes.
-* `_layouts/` & `_includes/` — Responsive HTML templates with built-in MathJax support.
-* `assets/css/main.css` & `assets/js/main.js` — Custom styling and client-side filtering.
+1. **Logo**: Replace `assets/images/logo.svg` with your official logo file (or update the `<img src="...">` path in `_includes/header.html`, `_includes/footer.html`, and `_includes/head.html`).
+2. **Site Settings & GitHub Link**: Edit `_config.yml` to add your `url`, `email`, and `github_url` (GitHub links automatically appear in the header and footer once `github_url` is set).
+3. **Publications**: Add Markdown files to `_publications/` (see `_publications/2026-11-sample-publication.md` for front-matter fields).
+4. **Tools**: Add Markdown files to `_tools/` (see `_tools/sample-tool.md` for front-matter fields).
+5. **Blog Posts**: Add dated Markdown files (`YYYY-MM-DD-slug.md`) to `_posts/`.
 
 ## Local Development
 
-1. Ensure Ruby (`>= 3.0`) and Bundler are installed.
-2. Install dependencies:
-   ```bash
-   bundle install
-   ```
-3. Run the local Jekyll server:
-   ```bash
-   bundle exec jekyll serve
-   ```
-4. Open `http://localhost:4000` in your browser.
+```bash
+bundle install
+bundle exec jekyll serve
+```

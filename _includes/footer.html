@@ -2,13 +2,15 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-about">
-        <div class="footer-brand">Quanta<strong>Institute</strong></div>
+        <div class="footer-brand">
+          <img src="{{ '/assets/images/logo.svg' | relative_url }}" alt="" width="22" height="22">
+          <span>Quanta<strong>Institute</strong></span>
+        </div>
         <p>{{ site.description }}</p>
-        <p class="license-note">All research papers are open-access (CC BY 4.0) and software tools are released under permissive open-source licenses.</p>
       </div>
       
       <div class="footer-links">
-        <h4>Explore</h4>
+        <h4>Navigation</h4>
         <ul>
           {% for item in site.data.navigation %}
           <li><a href="{{ item.url | relative_url }}">{{ item.name }}</a></li>
@@ -17,17 +19,21 @@
       </div>
 
       <div class="footer-links">
-        <h4>Connect</h4>
+        <h4>Resources</h4>
         <ul>
-          <li><a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub Organization</a></li>
+          {% if site.github_url and site.github_url != "" %}
+          <li><a href="{{ site.github_url }}" target="_blank" rel="noopener">GitHub</a></li>
+          {% endif %}
+          {% if site.email and site.email != "" %}
           <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+          {% endif %}
           <li><a href="{{ '/feed.xml' | relative_url }}">RSS Feed</a></li>
         </ul>
       </div>
     </div>
     
     <div class="footer-bottom">
-      <p>&copy; {{ site.time | date: '%Y' }} QuantaInstitute. Open Science &amp; Systems Research.</p>
+      <p>&copy; {{ site.time | date: '%Y' }} {{ site.title }}. Open research, tools, and publications on computation, data systems, and applied AI.</p>
     </div>
   </div>
 </footer>

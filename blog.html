@@ -1,10 +1,11 @@
 ---
 layout: page
-title: Research Notes & Blog
-subtitle: Technical essays, systems engineering logs, and experimental findings from QuantaInstitute.
+title: Blog
+subtitle: Research notes, engineering logs, and announcements from QuantaInstitute.
 permalink: /blog/
 ---
 
+{% if site.posts.size > 0 %}
 <div class="post-list">
   {% for post in site.posts %}
   <article class="pub-item">
@@ -16,8 +17,13 @@ permalink: /blog/
     <h3 class="pub-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
     <p class="pub-excerpt">{{ post.excerpt | strip_html | truncate: 240 }}</p>
     <div class="pub-item-links">
-      <a href="{{ post.url | relative_url }}">Read Full Essay →</a>
+      <a href="{{ post.url | relative_url }}">Read Post →</a>
     </div>
   </article>
   {% endfor %}
 </div>
+{% else %}
+<div class="empty-state">
+  <p>No posts have been published yet. Add a dated Markdown file (e.g., <code>YYYY-MM-DD-title.md</code>) inside <code>_posts/</code>.</p>
+</div>
+{% endif %}

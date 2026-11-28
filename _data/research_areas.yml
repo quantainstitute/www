@@ -1,12 +1,12 @@
-- title: Scalable Computation
+- title: Computation
   icon: cpu
   description: >-
-    Designing high-throughput algorithms, distributed execution engines, and hardware-aware computational primitives for next-generation workloads.
-- title: Modern Data Systems
+    Algorithms, computational primitives, and systems architectures designed for predictable, high-efficiency execution.
+- title: Data Systems
   icon: database
   description: >-
-    Architecting fault-tolerant storage engines, streaming query processors, and verifiable data pipelines for petabyte-scale analytics.
-- title: Applied AI & Systems
+    Storage engines, query processing, and resilient pipelines engineered for modern analytical and streaming workloads.
+- title: Applied AI
   icon: brain
   description: >-
-    Bridging theoretical machine learning and production systems—focusing on efficient inference, verifiable reasoning, and scientific ML.
+    Practical machine learning systems, evaluation frameworks, and reproducible methods bridging research and deployment.

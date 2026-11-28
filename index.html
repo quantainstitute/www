@@ -5,14 +5,14 @@ title: Home
 <section class="hero">
   <div class="container">
     <div class="hero-content">
-      <span class="hero-eyebrow">Independent Research Lab</span>
-      <h1 class="hero-title">Advancing the foundations of computation, data systems, and applied AI.</h1>
+      <span class="hero-eyebrow">QuantaInstitute</span>
+      <h1 class="hero-title">Open research, tools, and publications on computation, data systems, and applied AI.</h1>
       <p class="hero-subtitle">
-        QuantaInstitute conducts open-science research and builds high-performance open-source tools to solve fundamental bottlenecks in modern computing infrastructure.
+        Exploring foundational algorithms, scalable data infrastructure, and practical machine intelligence with open artifacts and reproducible results.
       </p>
       <div class="hero-cta">
-        <a href="{{ '/publications/' | relative_url }}" class="btn btn-primary">Explore Publications</a>
-        <a href="{{ '/tools/' | relative_url }}" class="btn btn-secondary">Browse Open Tools</a>
+        <a href="{{ '/publications/' | relative_url }}" class="btn btn-primary">Publications</a>
+        <a href="{{ '/tools/' | relative_url }}" class="btn btn-secondary">Tools</a>
       </div>
     </div>
   </div>
@@ -21,8 +21,8 @@ title: Home
 <section class="section section-alt">
   <div class="container">
     <div class="section-header">
-      <h2>Core Research Pillars</h2>
-      <p>Our work spans theoretical foundations, systems engineering, and reproducible machine intelligence.</p>
+      <h2>Research Areas</h2>
+      <p>Core domains of investigation and open-source engineering.</p>
     </div>
     <div class="grid-3">
       {% for area in site.data.research_areas %}
@@ -48,31 +48,37 @@ title: Home
   <div class="container">
     <div class="section-header-flex">
       <div>
-        <h2>Selected Publications</h2>
-        <p>Peer-reviewed papers, technical reports, and open benchmarks.</p>
+        <h2>Publications</h2>
+        <p>Papers, technical reports, and open benchmarks.</p>
       </div>
-      <a href="{{ '/publications/' | relative_url }}" class="view-all">All publications →</a>
+      <a href="{{ '/publications/' | relative_url }}" class="view-all">View all →</a>
     </div>
     
+    {% if site.publications.size > 0 %}
     <div class="pub-list">
       {% assign sorted_pubs = site.publications | sort: 'date' | reverse %}
       {% for pub in sorted_pubs limit:3 %}
       <div class="pub-item">
         <div class="pub-meta">
-          <span class="badge badge-primary">{{ pub.venue }}</span>
+          {% if pub.venue %}<span class="badge badge-primary">{{ pub.venue }}</span>{% endif %}
           <span class="pub-year">{{ pub.date | date: "%Y" }}</span>
-          <span class="pub-area">{{ pub.area }}</span>
+          {% if pub.area %}<span class="pub-area">{{ pub.area }}</span>{% endif %}
         </div>
         <h3 class="pub-title"><a href="{{ pub.url | relative_url }}">{{ pub.title }}</a></h3>
-        <p class="pub-authors">{{ pub.authors }}</p>
+        {% if pub.authors %}<p class="pub-authors">{{ pub.authors }}</p>{% endif %}
         <div class="pub-item-links">
-          <a href="{{ pub.url | relative_url }}">Abstract &amp; Details</a>
-          {% if pub.pdf_url %}<span>•</span><a href="{{ pub.pdf_url }}">PDF</a>{% endif %}
-          {% if pub.code_url %}<span>•</span><a href="{{ pub.code_url }}">Code</a>{% endif %}
+          <a href="{{ pub.url | relative_url }}">Details</a>
+          {% if pub.pdf_url and pub.pdf_url != "" %}<span>•</span><a href="{{ pub.pdf_url }}">PDF</a>{% endif %}
+          {% if pub.code_url and pub.code_url != "" %}<span>•</span><a href="{{ pub.code_url }}">Code</a>{% endif %}
         </div>
       </div>
       {% endfor %}
     </div>
+    {% else %}
+    <div class="empty-state">
+      <p>No publications added yet. Add Markdown files to <code>_publications/</code> to populate this section.</p>
+    </div>
+    {% endif %}
   </div>
 </section>
 
@@ -80,27 +86,33 @@ title: Home
   <div class="container">
     <div class="section-header-flex">
       <div>
-        <h2>Open-Source Tools</h2>
-        <p>Production-ready libraries, engines, and frameworks maintained by our team.</p>
+        <h2>Tools</h2>
+        <p>Open-source libraries, utilities, and software artifacts.</p>
       </div>
-      <a href="{{ '/tools/' | relative_url }}" class="view-all">All tools →</a>
+      <a href="{{ '/tools/' | relative_url }}" class="view-all">View all →</a>
     </div>
     
+    {% if site.tools.size > 0 %}
     <div class="grid-3">
       {% for tool in site.tools limit:3 %}
       <div class="card tool-card">
         <div class="tool-header">
-          <span class="badge">{{ tool.language }}</span>
-          <span class="tool-version">{{ tool.version }}</span>
+          {% if tool.language %}<span class="badge">{{ tool.language }}</span>{% endif %}
+          {% if tool.version %}<span class="tool-version">{{ tool.version }}</span>{% endif %}
         </div>
         <h3><a href="{{ tool.url | relative_url }}">{{ tool.title }}</a></h3>
         <p>{{ tool.tagline }}</p>
         <div class="tool-footer">
-          <a href="{{ tool.url | relative_url }}" class="text-link">Documentation &amp; Specs →</a>
+          <a href="{{ tool.url | relative_url }}" class="text-link">Documentation &amp; Details →</a>
         </div>
       </div>
       {% endfor %}
     </div>
+    {% else %}
+    <div class="empty-state">
+      <p>No tools added yet. Add Markdown files to <code>_tools/</code> to populate this section.</p>
+    </div>
+    {% endif %}
   </div>
 </section>
 
@@ -108,12 +120,13 @@ title: Home
   <div class="container">
     <div class="section-header-flex">
       <div>
-        <h2>Research Notes &amp; Essays</h2>
-        <p>Technical deep-dives, engineering retrospectives, and lab updates.</p>
+        <h2>Blog</h2>
+        <p>Research notes, announcements, and technical writing.</p>
       </div>
-      <a href="{{ '/blog/' | relative_url }}" class="view-all">Read the blog →</a>
+      <a href="{{ '/blog/' | relative_url }}" class="view-all">View all →</a>
     </div>
     
+    {% if site.posts.size > 0 %}
     <div class="grid-2">
       {% for post in site.posts limit:2 %}
       <article class="card post-card">
@@ -123,9 +136,14 @@ title: Home
         </div>
         <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
         <p>{{ post.excerpt | strip_html | truncate: 150 }}</p>
-        <a href="{{ post.url | relative_url }}" class="text-link">Read article →</a>
+        <a href="{{ post.url | relative_url }}" class="text-link">Read post →</a>
       </article>
       {% endfor %}
     </div>
+    {% else %}
+    <div class="empty-state">
+      <p>No blog posts yet. Add Markdown files to <code>_posts/</code> to publish updates.</p>
+    </div>
+    {% endif %}
   </div>
 </section>
