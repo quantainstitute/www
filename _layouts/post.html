@@ -6,12 +6,12 @@ layout: default
     <div class="meta-bar">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
       {% if page.category %}
-      <span class="badge">{{ page.category }}</span>
+      <span class="badge badge-blue">{{ page.category }}</span>
       {% endif %}
     </div>
     <h1 class="article-title">{{ page.title | escape }}</h1>
     {% if page.author %}
-    <p class="article-author">By {{ page.author }}</p>
+    <p class="article-author">Published by {{ page.author }}</p>
     {% endif %}
   </header>
 

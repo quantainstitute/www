@@ -1,0 +1,25 @@
+---
+layout: page
+eyebrow: "RESEARCH AGENDA"
+title: Research Areas
+subtitle: Open research, tools, and publications on computation, data systems, and applied AI.
+permalink: /research/
+---
+
+<div class="research-stack">
+  {% for area in site.data.research_areas %}
+  <section class="research-block" id="{{ area.id }}">
+    <div class="research-block-header">
+      <span class="pillar-code">{{ area.code }}</span>
+      <h2>{{ area.title }}</h2>
+    </div>
+    <p>{{ area.summary }}</p>
+    <h3>Key Directions</h3>
+    <ul>
+      {% for topic in area.topics %}
+      <li>{{ topic }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>

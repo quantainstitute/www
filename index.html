@@ -6,43 +6,107 @@ title: Home
   <div class="container hero-grid">
     <div class="hero-content">
       <div class="hero-eyebrow">
-        <span class="eyebrow-dot"></span>
-        <span>QuantaInstitute</span>
+        <span class="eyebrow-diamond"></span>
+        <span>OPEN RESEARCH &amp; SYSTEMS LAB</span>
       </div>
-      <h1 class="hero-title">Open research, tools, and publications on computation, data systems, and applied AI.</h1>
-      <p class="hero-subtitle">
-        Building open-access scientific publications, reproducible computational notebooks, and foundational software systems.
+      <h1 class="hero-title">Quanta<span class="title-accent">Institute</span></h1>
+      <p class="hero-lead">
+        Open research, tools, and publications on computation, data systems, and applied AI.
+      </p>
+      <p class="hero-description">
+        We develop open-source computational primitives, reproducible data system workflows, and transparent scientific publications.
       </p>
       <div class="hero-cta">
-        <a href="{{ '/tools/' | relative_url }}" class="btn btn-primary">Explore Tools</a>
-        <a href="{{ '/publications/' | relative_url }}" class="btn btn-secondary">Publications</a>
-        <a href="{{ site.github_org }}" class="btn btn-outline" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="{{ '/tools/' | relative_url }}" class="btn btn-primary">Explore Open Tools</a>
+        <a href="{{ '/research/' | relative_url }}" class="btn btn-secondary">Research Agenda</a>
+        <a href="{{ site.github_org }}" class="btn btn-outline" target="_blank" rel="noopener">GitHub Organization ↗</a>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="metric-item">
+          <span class="metric-label">FOCUS DOMAINS</span>
+          <span class="metric-value">Computation · Data Systems · Applied AI</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">ACTIVE REPOSITORIES</span>
+          <span class="metric-value"><a href="https://github.com/quantainstitute/nexora" target="_blank" rel="noopener">nexora</a> · <a href="https://github.com/quantainstitute/notebooks-gallery" target="_blank" rel="noopener">notebooks-gallery</a></span>
+        </div>
       </div>
     </div>
 
-    <div class="hero-emblem-card" aria-hidden="true">
-      <div class="emblem-frame">
-        <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="" width="180" height="180">
+    <div class="hero-emblem-panel" aria-hidden="true">
+      <div class="emblem-glow"></div>
+      <div class="emblem-box">
+        <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="" width="172" height="172">
       </div>
-      <div class="emblem-caption">
-        <span class="mono-label">COMPUTATION • DATA SYSTEMS • APPLIED AI</span>
+      <div class="emblem-meta">
+        <span class="mono-tag">QUANTAINSTITUTE.ORG</span>
+        <span class="mono-sub">OPEN SCIENCE &amp; ARTIFACTS</span>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header-flex">
+      <div>
+        <span class="section-kicker">01 // RESEARCH PILLARS</span>
+        <h2>Core Research Areas</h2>
+      </div>
+      <a href="{{ '/research/' | relative_url }}" class="view-all">Full research overview →</a>
+    </div>
+
+    <div class="grid-3">
+      {% for area in site.data.research_areas %}
+      <div class="card pillar-card">
+        <div class="pillar-top">
+          <span class="pillar-code">{{ area.code }}</span>
+          <span class="pillar-diamond"></span>
+        </div>
+        <h3>{{ area.title }}</h3>
+        <p>{{ area.summary }}</p>
+        <ul class="topic-list">
+          {% for topic in area.topics %}
+          <li>{{ topic }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
     </div>
   </div>
 </section>
 
 <section class="section section-alt">
   <div class="container">
-    <div class="section-header">
-      <h2>Research Pillars</h2>
-      <p>Core areas of open inquiry and systems engineering.</p>
+    <div class="section-header-flex">
+      <div>
+        <span class="section-kicker">02 // OPEN SOURCE</span>
+        <h2>Tools &amp; Repositories</h2>
+      </div>
+      <a href="{{ '/tools/' | relative_url }}" class="view-all">All repositories →</a>
     </div>
-    <div class="grid-3">
-      {% for area in site.data.research_areas %}
-      <div class="card pillar-card">
-        <div class="pillar-accent-bar"></div>
-        <h3>{{ area.title }}</h3>
-        <p>{{ area.description }}</p>
+
+    <div class="grid-2">
+      {% for tool in site.tools %}
+      <div class="card tool-card">
+        <div class="tool-header">
+          <span class="badge badge-blue">{{ tool.category }}</span>
+          <span class="tool-status"><span class="status-dot"></span>{{ tool.status }}</span>
+        </div>
+        <h3><a href="{{ tool.url | relative_url }}">{{ tool.title }}</a></h3>
+        <p>{{ tool.tagline }}</p>
+        {% if tool.clone_cmd %}
+        <div class="mini-code">
+          <code>{{ tool.clone_cmd }}</code>
+        </div>
+        {% endif %}
+        <div class="tool-footer">
+          <a href="{{ tool.url | relative_url }}" class="text-link">Details &amp; Specs →</a>
+          {% if tool.repo_url %}
+          <a href="{{ tool.repo_url }}" class="text-link" target="_blank" rel="noopener">{{ tool.repo_slug }} ↗</a>
+          {% endif %}
+        </div>
       </div>
       {% endfor %}
     </div>
@@ -53,42 +117,8 @@ title: Home
   <div class="container">
     <div class="section-header-flex">
       <div>
-        <h2>Open Tools &amp; Repositories</h2>
-        <p>Active open-source projects hosted under <a href="{{ site.github_org }}" target="_blank" rel="noopener">github.com/quantainstitute</a>.</p>
-      </div>
-      <a href="{{ '/tools/' | relative_url }}" class="view-all">All tools →</a>
-    </div>
-
-    <div class="grid-2">
-      {% for tool in site.tools %}
-      <div class="card tool-card">
-        <div class="tool-header">
-          <span class="badge badge-accent">{{ tool.category }}</span>
-          <span class="tool-version">{{ tool.status }}</span>
-        </div>
-        <h3><a href="{{ tool.url | relative_url }}">{{ tool.title }}</a></h3>
-        <p>{{ tool.tagline }}</p>
-        {% if tool.clone_cmd %}
-        <div class="mini-code"><code>{{ tool.clone_cmd }}</code></div>
-        {% endif %}
-        <div class="tool-footer">
-          <a href="{{ tool.url | relative_url }}" class="text-link">Project Details →</a>
-          {% if tool.repo_url %}
-          <a href="{{ tool.repo_url }}" class="text-link" target="_blank" rel="noopener">GitHub ↗</a>
-          {% endif %}
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="section section-alt">
-  <div class="container">
-    <div class="section-header-flex">
-      <div>
+        <span class="section-kicker">03 // ARCHIVE</span>
         <h2>Publications</h2>
-        <p>Open-access papers, technical reports, and benchmarks.</p>
       </div>
       <a href="{{ '/publications/' | relative_url }}" class="view-all">Publications index →</a>
     </div>
@@ -99,9 +129,9 @@ title: Home
       {% for pub in sorted_pubs limit:3 %}
       <div class="pub-item">
         <div class="pub-meta">
-          {% if pub.venue %}<span class="badge badge-primary">{{ pub.venue }}</span>{% endif %}
+          {% if pub.venue %}<span class="badge badge-navy">{{ pub.venue }}</span>{% endif %}
           <span class="pub-year">{{ pub.date | date: "%Y" }}</span>
-          {% if pub.area %}<span class="badge">{{ pub.area }}</span>{% endif %}
+          {% if pub.area %}<span class="badge badge-blue">{{ pub.area }}</span>{% endif %}
         </div>
         <h3 class="pub-title"><a href="{{ pub.url | relative_url }}">{{ pub.title }}</a></h3>
         {% if pub.authors %}<p class="pub-authors">{{ pub.authors }}</p>{% endif %}
@@ -110,18 +140,19 @@ title: Home
     </div>
     {% else %}
     <div class="empty-state">
-      <p>Forthcoming publications and technical reports will appear here as they are released. Add Markdown entries to <code>_publications/</code> to publish papers.</p>
+      <div class="empty-state-header">FORTHCOMING PUBLICATIONS</div>
+      <p>Technical reports, papers, and benchmarks will appear here as they are published. Add Markdown entries to <code>_publications/</code> to populate this index.</p>
     </div>
     {% endif %}
   </div>
 </section>
 
-<section class="section">
+<section class="section section-alt">
   <div class="container">
     <div class="section-header-flex">
       <div>
-        <h2>Blog &amp; Updates</h2>
-        <p>Announcements and research notes from QuantaInstitute.</p>
+        <span class="section-kicker">04 // DISPATCHES</span>
+        <h2>Research Notes &amp; Blog</h2>
       </div>
       <a href="{{ '/blog/' | relative_url }}" class="view-all">All posts →</a>
     </div>
@@ -131,10 +162,10 @@ title: Home
       <article class="card post-card">
         <div class="meta-bar">
           <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-          {% if post.category %}<span class="badge">{{ post.category }}</span>{% endif %}
+          {% if post.category %}<span class="badge badge-blue">{{ post.category }}</span>{% endif %}
         </div>
         <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-        <p>{{ post.excerpt | strip_html | truncate: 160 }}</p>
+        <p>{{ post.excerpt | strip_html | truncate: 165 }}</p>
         <a href="{{ post.url | relative_url }}" class="text-link">Read post →</a>
       </article>
       {% endfor %}

@@ -3,6 +3,7 @@ layout: default
 ---
 <article class="container page-container">
   <header class="page-header">
+    {% if page.eyebrow %}<span class="section-kicker">{{ page.eyebrow }}</span>{% endif %}
     <h1 class="page-title">{{ page.title | escape }}</h1>
     {% if page.subtitle %}
     <p class="page-subtitle">{{ page.subtitle | escape }}</p>

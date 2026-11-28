@@ -3,14 +3,21 @@
     <div class="footer-grid">
       <div class="footer-about">
         <div class="footer-brand">
-          <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="QuantaInstitute Emblem" width="28" height="28">
+          <span class="brand-logo-wrap">
+            <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="QuantaInstitute Emblem" width="24" height="24">
+          </span>
           <span>Quanta<strong>Institute</strong></span>
         </div>
         <p>{{ site.description }}</p>
+        <div class="footer-badges">
+          <span class="mono-pill">OPEN RESEARCH</span>
+          <span class="mono-pill">OPEN SOURCE</span>
+          <span class="mono-pill">REPRODUCIBLE SYSTEMS</span>
+        </div>
       </div>
 
       <div class="footer-links">
-        <h4>Explore</h4>
+        <h4>Navigation</h4>
         <ul>
           {% for item in site.data.navigation %}
           <li><a href="{{ item.url | relative_url }}">{{ item.name }}</a></li>
@@ -19,12 +26,12 @@
       </div>
 
       <div class="footer-links">
-        <h4>Repositories &amp; Feeds</h4>
+        <h4>GitHub &amp; Feeds</h4>
         <ul>
-          <li><a href="{{ site.github_org }}" target="_blank" rel="noopener">GitHub Organization</a></li>
-          <li><a href="https://github.com/quantainstitute/nexora" target="_blank" rel="noopener">nexora</a></li>
-          <li><a href="https://github.com/quantainstitute/notebooks-gallery" target="_blank" rel="noopener">notebooks-gallery</a></li>
-          <li><a href="{{ '/feed.xml' | relative_url }}">RSS Feed</a></li>
+          <li><a href="{{ site.github_org }}" target="_blank" rel="noopener">github.com/quantainstitute ↗</a></li>
+          <li><a href="https://github.com/quantainstitute/nexora" target="_blank" rel="noopener">quantainstitute/nexora ↗</a></li>
+          <li><a href="https://github.com/quantainstitute/notebooks-gallery" target="_blank" rel="noopener">quantainstitute/notebooks-gallery ↗</a></li>
+          <li><a href="{{ '/feed.xml' | relative_url }}">RSS / Atom Feed</a></li>
         </ul>
       </div>
     </div>

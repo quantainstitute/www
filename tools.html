@@ -1,7 +1,8 @@
 ---
 layout: page
-title: Tools
-subtitle: Open-source repositories, libraries, and reproducible notebook collections from QuantaInstitute.
+eyebrow: "OPEN SOURCE"
+title: Tools & Repositories
+subtitle: Open-source systems software, libraries, and executable research notebooks maintained by QuantaInstitute.
 permalink: /tools/
 ---
 
@@ -9,8 +10,8 @@ permalink: /tools/
   {% for tool in site.tools %}
   <div class="card tool-card">
     <div class="tool-header">
-      {% if tool.category %}<span class="badge badge-accent">{{ tool.category }}</span>{% endif %}
-      {% if tool.status %}<span class="tool-version">{{ tool.status }}</span>{% endif %}
+      {% if tool.category %}<span class="badge badge-blue">{{ tool.category }}</span>{% endif %}
+      {% if tool.status %}<span class="tool-status"><span class="status-dot"></span>{{ tool.status }}</span>{% endif %}
     </div>
     <h3><a href="{{ tool.url | relative_url }}">{{ tool.title }}</a></h3>
     <p>{{ tool.tagline }}</p>
@@ -18,9 +19,9 @@ permalink: /tools/
     <div class="mini-code"><code>{{ tool.clone_cmd }}</code></div>
     {% endif %}
     <div class="tool-footer">
-      <a href="{{ tool.url | relative_url }}" class="text-link">Overview →</a>
+      <a href="{{ tool.url | relative_url }}" class="text-link">Project Details →</a>
       {% if tool.repo_url and tool.repo_url != "" %}
-      <a href="{{ tool.repo_url }}" class="text-link" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="{{ tool.repo_url }}" class="text-link" target="_blank" rel="noopener">{{ tool.repo_slug }} ↗</a>
       {% endif %}
     </div>
   </div>

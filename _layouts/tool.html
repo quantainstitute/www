@@ -4,9 +4,9 @@ layout: default
 <article class="container article-container">
   <header class="article-header">
     <div class="meta-bar">
-      {% if page.category %}<span class="badge badge-accent">{{ page.category }}</span>{% endif %}
+      {% if page.category %}<span class="badge badge-blue">{{ page.category }}</span>{% endif %}
       {% if page.status %}<span class="badge">{{ page.status }}</span>{% endif %}
-      {% if page.license %}<span class="badge">{{ page.license }}</span>{% endif %}
+      {% if page.repo_slug %}<span class="badge mono">{{ page.repo_slug }}</span>{% endif %}
     </div>
     <h1 class="article-title">{{ page.title | escape }}</h1>
     {% if page.tagline %}<p class="page-subtitle">{{ page.tagline }}</p>{% endif %}
@@ -23,8 +23,11 @@ layout: default
 
   {% if page.clone_cmd and page.clone_cmd != "" %}
   <div class="install-box">
-    <span class="install-label">Clone Repository</span>
-    <code>{{ page.clone_cmd }}</code>
+    <div class="install-left">
+      <span class="install-label">GIT CLONE</span>
+      <code id="clone-cmd">{{ page.clone_cmd }}</code>
+    </div>
+    <button type="button" class="copy-btn" data-copy-target="clone-cmd">Copy</button>
   </div>
   {% endif %}
 

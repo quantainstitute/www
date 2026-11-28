@@ -6,9 +6,10 @@ baseurl: ""
 url: "https://quantainstitute.org"
 github_org: "https://github.com/quantainstitute"
 
-# Brand Palette (derived from QuantaInstitute emblem)
+# Brand Palette (Pure Dark Technical UI + QuantaInstitute Emblem Navy & Blue)
 brand_navy: "#0f2744"
 brand_blue: "#3667a6"
+accent_cyan: "#5b9bf8"
 
 # Build settings
 markdown: kramdown

@@ -1,6 +1,7 @@
 ---
 layout: page
-title: About
+eyebrow: "ORGANIZATION"
+title: About QuantaInstitute
 subtitle: Open research, tools, and publications on computation, data systems, and applied AI.
 permalink: /about/
 ---
@@ -9,15 +10,15 @@ permalink: /about/
 
 **QuantaInstitute** conducts open research and develops open-source software across **computation**, **data systems**, and **applied AI**.
 
-## Core Domains
+## Core Principles
 
-* **Computation:** Foundational algorithms, computational primitives, and deterministic execution architectures.
-* **Data Systems:** Scalable storage engines, analytical query processing, and structured data pipelines.
-* **Applied AI:** Reproducible machine learning workflows, evaluation frameworks, and practical AI tooling.
+* **Open Science:** Research outputs, technical reports, and benchmarks are published openly without paywalls.
+* **Reproducible Artifacts:** Codebases and computational notebooks are structured for transparent verification and reuse.
+* **Modular Systems:** Software components are designed as clean, composable primitives rather than closed monoliths.
 
-## Open Source
+## GitHub Organization
 
-All public codebases, notebooks, and research artifacts are hosted on GitHub at [github.com/quantainstitute](https://github.com/quantainstitute):
+All public repositories are hosted under [github.com/quantainstitute](https://github.com/quantainstitute):
 
-* **[nexora](https://github.com/quantainstitute/nexora)**
-* **[notebooks-gallery](https://github.com/quantainstitute/notebooks-gallery)**
+* **[quantainstitute/nexora](https://github.com/quantainstitute/nexora)**
+* **[quantainstitute/notebooks-gallery](https://github.com/quantainstitute/notebooks-gallery)**

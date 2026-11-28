@@ -1,5 +1,6 @@
 ---
 layout: page
+eyebrow: "ARCHIVE"
 title: Publications
 subtitle: Open-access papers, technical reports, and reproducible benchmarks across computation, data systems, and applied AI.
 permalink: /publications/
@@ -18,9 +19,9 @@ permalink: /publications/
   {% for pub in sorted_pubs %}
   <div class="pub-item" data-area="{{ pub.area }}">
     <div class="pub-meta">
-      {% if pub.venue %}<span class="badge badge-primary">{{ pub.venue }}</span>{% endif %}
+      {% if pub.venue %}<span class="badge badge-navy">{{ pub.venue }}</span>{% endif %}
       <span class="pub-year">{{ pub.date | date: "%B %Y" }}</span>
-      {% if pub.area %}<span class="badge">{{ pub.area }}</span>{% endif %}
+      {% if pub.area %}<span class="badge badge-blue">{{ pub.area }}</span>{% endif %}
     </div>
     <h3 class="pub-title"><a href="{{ pub.url | relative_url }}">{{ pub.title }}</a></h3>
     {% if pub.authors %}<p class="pub-authors">{{ pub.authors }}</p>{% endif %}
@@ -36,6 +37,7 @@ permalink: /publications/
 </div>
 {% else %}
 <div class="empty-state">
-  <p>No publications have been posted yet. Add Markdown entries to <code>_publications/</code> with front matter (<code>title</code>, <code>authors</code>, <code>date</code>, <code>venue</code>, <code>area</code>, <code>abstract</code>, <code>code_url</code>, <code>bibtex</code>) to list papers here.</p>
+  <div class="empty-state-header">NO PUBLICATIONS INDEXED YET</div>
+  <p>Add Markdown entries to <code>_publications/</code> with YAML front matter (<code>title</code>, <code>authors</code>, <code>date</code>, <code>venue</code>, <code>area</code>, <code>abstract</code>, <code>code_url</code>, <code>bibtex</code>) to publish papers here.</p>
 </div>
 {% endif %}

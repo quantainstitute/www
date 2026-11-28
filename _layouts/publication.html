@@ -4,10 +4,10 @@ layout: default
 <article class="container article-container">
   <header class="article-header">
     <div class="meta-bar">
-      {% if page.venue %}<span class="badge badge-primary">{{ page.venue }}</span>{% endif %}
+      {% if page.venue %}<span class="badge badge-navy">{{ page.venue }}</span>{% endif %}
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y" }}</time>
       {% if page.area %}
-      <span class="badge">{{ page.area }}</span>
+      <span class="badge badge-blue">{{ page.area }}</span>
       {% endif %}
     </div>
     <h1 class="article-title">{{ page.title | escape }}</h1>
@@ -15,7 +15,7 @@ layout: default
 
     <div class="pub-actions">
       {% if page.pdf_url and page.pdf_url != "" %}
-      <a href="{{ page.pdf_url }}" class="btn btn-primary" target="_blank" rel="noopener">PDF</a>
+      <a href="{{ page.pdf_url }}" class="btn btn-primary" target="_blank" rel="noopener">Download PDF</a>
       {% endif %}
       {% if page.code_url and page.code_url != "" %}
       <a href="{{ page.code_url }}" class="btn btn-secondary" target="_blank" rel="noopener">GitHub Repository ↗</a>
@@ -39,8 +39,11 @@ layout: default
 
   {% if page.bibtex %}
   <section class="bibtex-section">
-    <h3>Citation (BibTeX)</h3>
-    <pre><code>{{ page.bibtex }}</code></pre>
+    <div class="bibtex-header">
+      <h3>BibTeX Citation</h3>
+      <button type="button" class="copy-btn" data-copy-target="bibtex-code">Copy BibTeX</button>
+    </div>
+    <pre><code id="bibtex-code">{{ page.bibtex }}</code></pre>
   </section>
   {% endif %}
 

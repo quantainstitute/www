@@ -1,9 +1,27 @@
-- title: Computation
-  description: >-
-    Foundational algorithms, computational primitives, and deterministic execution architectures engineered for high efficiency.
-- title: Data Systems
-  description: >-
-    Scalable storage formats, analytical query pipelines, and structured data infrastructure built for reproducibility.
-- title: Applied AI
-  description: >-
-    Practical machine learning frameworks, reproducible notebook workflows, and verifiable applied AI systems.
+- id: computation
+  code: "QI-01"
+  title: Computation
+  summary: >-
+    Algorithms, execution kernels, and deterministic systems primitives designed for predictable throughput and verifiable behavior.
+  topics:
+    - Numerical & algorithmic primitives
+    - Hardware-aware execution models
+    - Deterministic runtime systems
+- id: data-systems
+  code: "QI-02"
+  title: Data Systems
+  summary: >-
+    Structured storage engines, analytical query pipelines, and reproducible data formats engineered for modern scientific workloads.
+  topics:
+    - Columnar & structured data formats
+    - Reproducible analytical pipelines
+    - High-throughput telemetry & indexing
+- id: applied-ai
+  code: "QI-03"
+  title: Applied AI
+  summary: >-
+    Executable research notebooks, rigorous evaluation benchmarks, and reliable machine learning systems built for real-world deployment.
+  topics:
+    - Reproducible computational notebooks
+    - Model evaluation & verification harnesses
+    - Scientific & systems-integrated ML

@@ -1,19 +1,19 @@
 ---
 title: "Nexora"
-tagline: "Open systems and computation repository under QuantaInstitute."
-category: "Computation & Systems"
+repo_slug: "quantainstitute/nexora"
+tagline: "Core systems and computational infrastructure repository maintained by QuantaInstitute."
+category: "Computation & Data Systems"
 status: "Active"
 repo_url: "https://github.com/quantainstitute/nexora"
 clone_cmd: "git clone https://github.com/quantainstitute/nexora.git"
 ---
 
-## Repository
+## Repository Overview
 
-* **GitHub:** [github.com/quantainstitute/nexora](https://github.com/quantainstitute/nexora)
-* **Organization:** [QuantaInstitute](https://github.com/quantainstitute)
+**Nexora** (`quantainstitute/nexora`) is developed under the QuantaInstitute GitHub organization as an open systems and computation codebase supporting our research across computation, data systems, and applied AI.
 
-## Overview
+### Links & Resources
 
-`nexora` is developed and maintained under the **QuantaInstitute** GitHub organization as part of our open research and tooling ecosystem spanning computation, data systems, and applied AI.
-
-Visit the [GitHub repository](https://github.com/quantainstitute/nexora) for source code, documentation, issue tracking, and release updates.
+* **Source Repository:** [github.com/quantainstitute/nexora](https://github.com/quantainstitute/nexora)
+* **Issue Tracker & Releases:** [github.com/quantainstitute/nexora/issues](https://github.com/quantainstitute/nexora/issues)
+* **Organization:** [github.com/quantainstitute](https://github.com/quantainstitute)

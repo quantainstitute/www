@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Mobile nav toggle
   const toggle = document.querySelector(".nav-toggle");
   const nav = document.getElementById("site-nav");
   if (toggle && nav) {
@@ -9,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Publications area filter
   const filterButtons = document.querySelectorAll("#pub-filters .filter-btn");
   const pubItems = document.querySelectorAll("#pub-list .pub-item");
 
@@ -30,4 +32,23 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
+
+  // Copy-to-clipboard buttons for git clone & BibTeX blocks
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const targetId = btn.getAttribute("data-copy-target");
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      try {
+        await navigator.clipboard.writeText(target.textContent.trim());
+        const original = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 1500);
+      } catch (err) {
+        console.error("Copy failed", err);
+      }
+    });
+  });
 });
