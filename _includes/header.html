@@ -1,7 +1,7 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="site-brand" href="{{ '/' | relative_url }}">
-      <img src="{{ '/assets/images/logo.svg' | relative_url }}" alt="{{ site.title }} Logo" class="brand-logo" width="30" height="30">
+      <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="QuantaInstitute Emblem" class="brand-logo" width="34" height="34">
       <span class="brand-text">Quanta<strong>Institute</strong></span>
     </a>
 
@@ -20,13 +20,11 @@
           </a>
         </li>
         {% endfor %}
-        {% if site.github_url and site.github_url != "" %}
         <li>
-          <a href="{{ site.github_url }}" class="nav-github" target="_blank" rel="noopener">
+          <a href="{{ site.github_org }}" class="nav-github" target="_blank" rel="noopener">
             GitHub ↗
           </a>
         </li>
-        {% endif %}
       </ul>
     </nav>
   </div>

@@ -1,10 +1,14 @@
 title: QuantaInstitute
-email: "" # e.g., contact@quantainstitute.org
+email: ""
 description: >-
   Open research, tools, and publications on computation, data systems, and applied AI.
-baseurl: "" # the subpath of your site, e.g. /blog
-url: "" # the base hostname & protocol for your site, e.g. https://quantainstitute.org
-github_url: "" # Add your official GitHub organization URL here (e.g., https://github.com/your-org)
+baseurl: ""
+url: "https://quantainstitute.org"
+github_org: "https://github.com/quantainstitute"
+
+# Brand Palette (derived from QuantaInstitute emblem)
+brand_navy: "#0f2744"
+brand_blue: "#3667a6"
 
 # Build settings
 markdown: kramdown

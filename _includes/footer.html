@@ -3,14 +3,14 @@
     <div class="footer-grid">
       <div class="footer-about">
         <div class="footer-brand">
-          <img src="{{ '/assets/images/logo.svg' | relative_url }}" alt="" width="22" height="22">
+          <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="QuantaInstitute Emblem" width="28" height="28">
           <span>Quanta<strong>Institute</strong></span>
         </div>
         <p>{{ site.description }}</p>
       </div>
-      
+
       <div class="footer-links">
-        <h4>Navigation</h4>
+        <h4>Explore</h4>
         <ul>
           {% for item in site.data.navigation %}
           <li><a href="{{ item.url | relative_url }}">{{ item.name }}</a></li>
@@ -19,21 +19,18 @@
       </div>
 
       <div class="footer-links">
-        <h4>Resources</h4>
+        <h4>Repositories &amp; Feeds</h4>
         <ul>
-          {% if site.github_url and site.github_url != "" %}
-          <li><a href="{{ site.github_url }}" target="_blank" rel="noopener">GitHub</a></li>
-          {% endif %}
-          {% if site.email and site.email != "" %}
-          <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
-          {% endif %}
+          <li><a href="{{ site.github_org }}" target="_blank" rel="noopener">GitHub Organization</a></li>
+          <li><a href="https://github.com/quantainstitute/nexora" target="_blank" rel="noopener">nexora</a></li>
+          <li><a href="https://github.com/quantainstitute/notebooks-gallery" target="_blank" rel="noopener">notebooks-gallery</a></li>
           <li><a href="{{ '/feed.xml' | relative_url }}">RSS Feed</a></li>
         </ul>
       </div>
     </div>
-    
+
     <div class="footer-bottom">
-      <p>&copy; {{ site.time | date: '%Y' }} {{ site.title }}. Open research, tools, and publications on computation, data systems, and applied AI.</p>
+      <p>&copy; {{ site.time | date: '%Y' }} QuantaInstitute. Open research, tools, and publications on computation, data systems, and applied AI.</p>
     </div>
   </div>
 </footer>

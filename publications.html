@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Publications
-subtitle: Open-access papers, technical reports, and benchmarks across computation, data systems, and applied AI.
+subtitle: Open-access papers, technical reports, and reproducible benchmarks across computation, data systems, and applied AI.
 permalink: /publications/
 ---
 
@@ -28,7 +28,7 @@ permalink: /publications/
     <div class="pub-item-links">
       <a href="{{ pub.url | relative_url }}">Paper Page</a>
       {% if pub.pdf_url and pub.pdf_url != "" %}<span>•</span><a href="{{ pub.pdf_url }}">PDF</a>{% endif %}
-      {% if pub.code_url and pub.code_url != "" %}<span>•</span><a href="{{ pub.code_url }}">Code</a>{% endif %}
+      {% if pub.code_url and pub.code_url != "" %}<span>•</span><a href="{{ pub.code_url }}">Repository</a>{% endif %}
       {% if pub.arxiv_id and pub.arxiv_id != "" %}<span>•</span><a href="https://arxiv.org/abs/{{ pub.arxiv_id }}">arXiv</a>{% endif %}
     </div>
   </div>
@@ -36,6 +36,6 @@ permalink: /publications/
 </div>
 {% else %}
 <div class="empty-state">
-  <p>No publications have been added yet. Create a Markdown file inside <code>_publications/</code> using the template provided in the README.</p>
+  <p>No publications have been posted yet. Add Markdown entries to <code>_publications/</code> with front matter (<code>title</code>, <code>authors</code>, <code>date</code>, <code>venue</code>, <code>area</code>, <code>abstract</code>, <code>code_url</code>, <code>bibtex</code>) to list papers here.</p>
 </div>
 {% endif %}

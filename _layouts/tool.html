@@ -4,16 +4,16 @@ layout: default
 <article class="container article-container">
   <header class="article-header">
     <div class="meta-bar">
-      {% if page.version %}<span class="badge badge-accent">{{ page.version }}</span>{% endif %}
-      {% if page.language %}<span class="badge">{{ page.language }}</span>{% endif %}
+      {% if page.category %}<span class="badge badge-accent">{{ page.category }}</span>{% endif %}
+      {% if page.status %}<span class="badge">{{ page.status }}</span>{% endif %}
       {% if page.license %}<span class="badge">{{ page.license }}</span>{% endif %}
     </div>
     <h1 class="article-title">{{ page.title | escape }}</h1>
     {% if page.tagline %}<p class="page-subtitle">{{ page.tagline }}</p>{% endif %}
-    
+
     <div class="pub-actions">
       {% if page.repo_url and page.repo_url != "" %}
-      <a href="{{ page.repo_url }}" class="btn btn-primary" target="_blank" rel="noopener">Repository</a>
+      <a href="{{ page.repo_url }}" class="btn btn-primary" target="_blank" rel="noopener">View on GitHub ↗</a>
       {% endif %}
       {% if page.docs_url and page.docs_url != "" %}
       <a href="{{ page.docs_url }}" class="btn btn-secondary" target="_blank" rel="noopener">Documentation</a>
@@ -21,10 +21,10 @@ layout: default
     </div>
   </header>
 
-  {% if page.install_cmd and page.install_cmd != "" %}
+  {% if page.clone_cmd and page.clone_cmd != "" %}
   <div class="install-box">
-    <span class="install-label">Install</span>
-    <code>{{ page.install_cmd }}</code>
+    <span class="install-label">Clone Repository</span>
+    <code>{{ page.clone_cmd }}</code>
   </div>
   {% endif %}
 

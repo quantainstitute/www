@@ -1,12 +1,9 @@
 - title: Computation
-  icon: cpu
   description: >-
-    Algorithms, computational primitives, and systems architectures designed for predictable, high-efficiency execution.
+    Foundational algorithms, computational primitives, and deterministic execution architectures engineered for high efficiency.
 - title: Data Systems
-  icon: database
   description: >-
-    Storage engines, query processing, and resilient pipelines engineered for modern analytical and streaming workloads.
+    Scalable storage formats, analytical query pipelines, and structured data infrastructure built for reproducibility.
 - title: Applied AI
-  icon: brain
   description: >-
-    Practical machine learning systems, evaluation frameworks, and reproducible methods bridging research and deployment.
+    Practical machine learning frameworks, reproducible notebook workflows, and verifiable applied AI systems.

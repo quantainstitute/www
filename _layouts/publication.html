@@ -12,13 +12,13 @@ layout: default
     </div>
     <h1 class="article-title">{{ page.title | escape }}</h1>
     {% if page.authors %}<p class="article-author">{{ page.authors }}</p>{% endif %}
-    
+
     <div class="pub-actions">
       {% if page.pdf_url and page.pdf_url != "" %}
       <a href="{{ page.pdf_url }}" class="btn btn-primary" target="_blank" rel="noopener">PDF</a>
       {% endif %}
       {% if page.code_url and page.code_url != "" %}
-      <a href="{{ page.code_url }}" class="btn btn-secondary" target="_blank" rel="noopener">Repository</a>
+      <a href="{{ page.code_url }}" class="btn btn-secondary" target="_blank" rel="noopener">GitHub Repository ↗</a>
       {% endif %}
       {% if page.arxiv_id and page.arxiv_id != "" %}
       <a href="https://arxiv.org/abs/{{ page.arxiv_id }}" class="btn btn-outline" target="_blank" rel="noopener">arXiv:{{ page.arxiv_id }}</a>

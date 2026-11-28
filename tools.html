@@ -1,34 +1,28 @@
 ---
 layout: page
 title: Tools
-subtitle: Open-source software, libraries, and utilities developed at QuantaInstitute.
+subtitle: Open-source repositories, libraries, and reproducible notebook collections from QuantaInstitute.
 permalink: /tools/
 ---
 
-{% if site.tools.size > 0 %}
 <div class="grid-2">
   {% for tool in site.tools %}
   <div class="card tool-card">
     <div class="tool-header">
-      {% if tool.language %}<span class="badge badge-accent">{{ tool.language }}</span>{% endif %}
-      <span class="tool-version">{{ tool.version }}{% if tool.license %} • {{ tool.license }}{% endif %}</span>
+      {% if tool.category %}<span class="badge badge-accent">{{ tool.category }}</span>{% endif %}
+      {% if tool.status %}<span class="tool-version">{{ tool.status }}</span>{% endif %}
     </div>
     <h3><a href="{{ tool.url | relative_url }}">{{ tool.title }}</a></h3>
     <p>{{ tool.tagline }}</p>
-    {% if tool.install_cmd and tool.install_cmd != "" %}
-    <div class="mini-code"><code>{{ tool.install_cmd }}</code></div>
+    {% if tool.clone_cmd and tool.clone_cmd != "" %}
+    <div class="mini-code"><code>{{ tool.clone_cmd }}</code></div>
     {% endif %}
     <div class="tool-footer">
-      <a href="{{ tool.url | relative_url }}" class="text-link">Overview &amp; Docs →</a>
+      <a href="{{ tool.url | relative_url }}" class="text-link">Overview →</a>
       {% if tool.repo_url and tool.repo_url != "" %}
-      <a href="{{ tool.repo_url }}" class="text-link" target="_blank" rel="noopener">Repository ↗</a>
+      <a href="{{ tool.repo_url }}" class="text-link" target="_blank" rel="noopener">GitHub ↗</a>
       {% endif %}
     </div>
   </div>
   {% endfor %}
 </div>
-{% else %}
-<div class="empty-state">
-  <p>No tools have been added yet. Create a Markdown file inside <code>_tools/</code> using the template provided in the README.</p>
-</div>
-{% endif %}

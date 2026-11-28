@@ -1,11 +1,10 @@
 ---
 layout: page
 title: Blog
-subtitle: Research notes, engineering logs, and announcements from QuantaInstitute.
+subtitle: Research notes, engineering updates, and announcements from QuantaInstitute.
 permalink: /blog/
 ---
 
-{% if site.posts.size > 0 %}
 <div class="post-list">
   {% for post in site.posts %}
   <article class="pub-item">
@@ -22,8 +21,3 @@ permalink: /blog/
   </article>
   {% endfor %}
 </div>
-{% else %}
-<div class="empty-state">
-  <p>No posts have been published yet. Add a dated Markdown file (e.g., <code>YYYY-MM-DD-title.md</code>) inside <code>_posts/</code>.</p>
-</div>
-{% endif %}

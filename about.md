@@ -5,18 +5,19 @@ subtitle: Open research, tools, and publications on computation, data systems, a
 permalink: /about/
 ---
 
-## Overview
+## Mission
 
-**QuantaInstitute** is dedicated to open research, open-source software tooling, and transparent publications across computation, data systems, and applied AI.
+**QuantaInstitute** conducts open research and develops open-source software across **computation**, **data systems**, and **applied AI**.
 
-## Focus Areas
+## Core Domains
 
-* **Computation:** Algorithms, computational primitives, and high-efficiency systems architectures.
-* **Data Systems:** Storage engines, query execution, and resilient data pipelines.
-* **Applied AI:** Practical machine learning systems, evaluation methodologies, and reproducible scientific tooling.
+* **Computation:** Foundational algorithms, computational primitives, and deterministic execution architectures.
+* **Data Systems:** Scalable storage engines, analytical query processing, and structured data pipelines.
+* **Applied AI:** Reproducible machine learning workflows, evaluation frameworks, and practical AI tooling.
 
-## Principles
+## Open Source
 
-* **Open Access:** Publications and technical reports are freely accessible without paywalls.
-* **Reproducibility:** Research artifacts, benchmarks, and reference implementations are structured for independent verification.
-* **Modular Tooling:** Software components are built to integrate cleanly into existing research and engineering workflows.
+All public codebases, notebooks, and research artifacts are hosted on GitHub at [github.com/quantainstitute](https://github.com/quantainstitute):
+
+* **[nexora](https://github.com/quantainstitute/nexora)**
+* **[notebooks-gallery](https://github.com/quantainstitute/notebooks-gallery)**
