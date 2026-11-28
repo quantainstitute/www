@@ -6,10 +6,10 @@ baseurl: ""
 url: "https://quantainstitute.org"
 github_org: "https://github.com/quantainstitute"
 
-# Brand Palette (Pure Dark Technical UI + QuantaInstitute Emblem Navy & Blue)
+# Brand Palette
 brand_navy: "#0f2744"
 brand_blue: "#3667a6"
-accent_cyan: "#5b9bf8"
+accent_blue: "#5b9bf8"
 
 # Build settings
 markdown: kramdown
@@ -53,3 +53,4 @@ exclude:
   - node_modules
   - vendor
   - README.md
+  - lychee.toml

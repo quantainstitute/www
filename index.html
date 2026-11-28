@@ -3,45 +3,68 @@ layout: default
 title: Home
 ---
 <section class="hero">
-  <div class="container hero-grid">
-    <div class="hero-content">
-      <div class="hero-eyebrow">
-        <span class="eyebrow-diamond"></span>
-        <span>OPEN RESEARCH &amp; SYSTEMS LAB</span>
-      </div>
-      <h1 class="hero-title">Quanta<span class="title-accent">Institute</span></h1>
-      <p class="hero-lead">
-        Open research, tools, and publications on computation, data systems, and applied AI.
-      </p>
-      <p class="hero-description">
-        We develop open-source computational primitives, reproducible data system workflows, and transparent scientific publications.
-      </p>
-      <div class="hero-cta">
-        <a href="{{ '/tools/' | relative_url }}" class="btn btn-primary">Explore Open Tools</a>
-        <a href="{{ '/research/' | relative_url }}" class="btn btn-secondary">Research Agenda</a>
-        <a href="{{ site.github_org }}" class="btn btn-outline" target="_blank" rel="noopener">GitHub Organization ↗</a>
-      </div>
-
-      <div class="hero-metrics">
-        <div class="metric-item">
-          <span class="metric-label">FOCUS DOMAINS</span>
-          <span class="metric-value">Computation · Data Systems · Applied AI</span>
+  <div class="container">
+    <div class="hero-bento">
+      <!-- Primary Hero Card -->
+      <div class="bento-main">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-diamond"></span>
+          <span>OPEN RESEARCH &amp; SYSTEMS LAB</span>
         </div>
-        <div class="metric-item">
-          <span class="metric-label">ACTIVE REPOSITORIES</span>
-          <span class="metric-value"><a href="https://github.com/quantainstitute/nexora" target="_blank" rel="noopener">nexora</a> · <a href="https://github.com/quantainstitute/notebooks-gallery" target="_blank" rel="noopener">notebooks-gallery</a></span>
+        <h1 class="hero-title">Quanta<span class="title-accent">Institute</span></h1>
+        <p class="hero-lead">
+          Open research, tools, and publications on computation, data systems, and applied AI.
+        </p>
+        <p class="hero-description">
+          Developing open-source computational primitives, reproducible data system workflows, and verifiable scientific publications.
+        </p>
+        <div class="hero-cta">
+          <a href="{{ '/tools/' | relative_url }}" class="btn btn-primary">Explore Open Tools</a>
+          <a href="{{ '/research/' | relative_url }}" class="btn btn-secondary">Research Agenda</a>
+          <a href="{{ site.github_org }}" class="btn btn-outline" target="_blank" rel="noopener">GitHub Organization ↗</a>
         </div>
       </div>
-    </div>
 
-    <div class="hero-emblem-panel" aria-hidden="true">
-      <div class="emblem-glow"></div>
-      <div class="emblem-box">
-        <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="" width="172" height="172">
+      <!-- Native Transparent Emblem Card (No white sticker box!) -->
+      <div class="bento-emblem" aria-hidden="true">
+        <div class="emblem-radial"></div>
+        <img src="{{ '/assets/images/logo-dark.png' | relative_url }}" alt="" class="hero-emblem-img" width="168" height="168">
+        <div class="emblem-footer">
+          <span class="mono-tag">QUANTAINSTITUTE.ORG</span>
+          <span class="mono-sub">COMPUTATION · DATA · APPLIED AI</span>
+        </div>
       </div>
-      <div class="emblem-meta">
-        <span class="mono-tag">QUANTAINSTITUTE.ORG</span>
-        <span class="mono-sub">OPEN SCIENCE &amp; ARTIFACTS</span>
+
+      <!-- Interactive Workspace Preview Card -->
+      <div class="bento-terminal">
+        <div class="terminal-bar">
+          <div class="terminal-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="terminal-title">quantainstitute — workspace</span>
+          <div class="terminal-tabs" role="tablist">
+            <button type="button" class="term-tab active" data-tab="repos">repos</button>
+            <button type="button" class="term-tab" data-tab="domains">domains</button>
+          </div>
+        </div>
+        <div class="terminal-body" id="term-repos">
+          <div class="term-line"><span class="prompt">$</span> git clone https://github.com/quantainstitute/nexora.git</div>
+          <div class="term-line"><span class="prompt">$</span> git clone https://github.com/quantainstitute/notebooks-gallery.git</div>
+          <div class="term-output">→ Active organization: github.com/quantainstitute</div>
+        </div>
+        <div class="terminal-body hidden" id="term-domains">
+          <div class="term-line"><span class="prompt">[QI-01]</span> Computation — deterministic primitives &amp; runtime kernels</div>
+          <div class="term-line"><span class="prompt">[QI-02]</span> Data Systems — structured storage &amp; analytical pipelines</div>
+          <div class="term-line"><span class="prompt">[QI-03]</span> Applied AI — executable notebooks &amp; verification harnesses</div>
+        </div>
+      </div>
+
+      <!-- Quick Search & Index Bento Tile -->
+      <div class="bento-index">
+        <span class="section-kicker">QUICK ACCESS</span>
+        <h3>Repository &amp; Archive Index</h3>
+        <p>Press <kbd>⌘K</kbd> or <kbd>Ctrl+K</kbd> anywhere to search repositories, research pillars, and publications.</p>
+        <button type="button" class="btn btn-outline btn-sm" id="hero-open-search">Open Instant Search</button>
       </div>
     </div>
   </div>
@@ -64,7 +87,7 @@ title: Home
           <span class="pillar-code">{{ area.code }}</span>
           <span class="pillar-diamond"></span>
         </div>
-        <h3>{{ area.title }}</h3>
+        <h3><a href="{{ '/research/' | relative_url }}#{{ area.id }}">{{ area.title }}</a></h3>
         <p>{{ area.summary }}</p>
         <ul class="topic-list">
           {% for topic in area.topics %}
@@ -89,10 +112,10 @@ title: Home
 
     <div class="grid-2">
       {% for tool in site.tools %}
-      <div class="card tool-card">
+      <div class="card tool-card" data-repo="{{ tool.repo_slug }}">
         <div class="tool-header">
           <span class="badge badge-blue">{{ tool.category }}</span>
-          <span class="tool-status"><span class="status-dot"></span>{{ tool.status }}</span>
+          <span class="tool-status"><span class="status-dot"></span><span data-field="language">{{ tool.status }}</span></span>
         </div>
         <h3><a href="{{ tool.url | relative_url }}">{{ tool.title }}</a></h3>
         <p>{{ tool.tagline }}</p>

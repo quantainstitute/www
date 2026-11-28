@@ -8,10 +8,10 @@ permalink: /tools/
 
 <div class="grid-2">
   {% for tool in site.tools %}
-  <div class="card tool-card">
+  <div class="card tool-card" data-repo="{{ tool.repo_slug }}">
     <div class="tool-header">
       {% if tool.category %}<span class="badge badge-blue">{{ tool.category }}</span>{% endif %}
-      {% if tool.status %}<span class="tool-status"><span class="status-dot"></span>{{ tool.status }}</span>{% endif %}
+      {% if tool.status %}<span class="tool-status"><span class="status-dot"></span><span data-field="language">{{ tool.status }}</span></span>{% endif %}
     </div>
     <h3><a href="{{ tool.url | relative_url }}">{{ tool.title }}</a></h3>
     <p>{{ tool.tagline }}</p>

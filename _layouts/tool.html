@@ -11,6 +11,18 @@ layout: default
     <h1 class="article-title">{{ page.title | escape }}</h1>
     {% if page.tagline %}<p class="page-subtitle">{{ page.tagline }}</p>{% endif %}
 
+    {% if page.repo_slug %}
+    <div class="repo-telemetry" data-repo="{{ page.repo_slug }}">
+      <span class="telemetry-item">Repository: <a href="{{ page.repo_url }}" target="_blank" rel="noopener">{{ page.repo_slug }}</a></span>
+      <span class="telemetry-sep">·</span>
+      <span class="telemetry-item" data-field="language">Language: —</span>
+      <span class="telemetry-sep">·</span>
+      <span class="telemetry-item" data-field="stars">Stars: —</span>
+      <span class="telemetry-sep">·</span>
+      <span class="telemetry-item" data-field="updated">Updated: —</span>
+    </div>
+    {% endif %}
+
     <div class="pub-actions">
       {% if page.repo_url and page.repo_url != "" %}
       <a href="{{ page.repo_url }}" class="btn btn-primary" target="_blank" rel="noopener">View on GitHub ↗</a>

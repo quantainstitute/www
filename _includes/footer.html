@@ -3,16 +3,14 @@
     <div class="footer-grid">
       <div class="footer-about">
         <div class="footer-brand">
-          <span class="brand-logo-wrap">
-            <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="QuantaInstitute Emblem" width="24" height="24">
-          </span>
+          <img src="{{ '/assets/images/logo-dark.png' | relative_url }}" alt="QuantaInstitute Emblem" width="28" height="28">
           <span>Quanta<strong>Institute</strong></span>
         </div>
         <p>{{ site.description }}</p>
         <div class="footer-badges">
-          <span class="mono-pill">OPEN RESEARCH</span>
-          <span class="mono-pill">OPEN SOURCE</span>
-          <span class="mono-pill">REPRODUCIBLE SYSTEMS</span>
+          <span class="mono-pill">COMPUTATION</span>
+          <span class="mono-pill">DATA SYSTEMS</span>
+          <span class="mono-pill">APPLIED AI</span>
         </div>
       </div>
 
@@ -41,4 +39,8 @@
     </div>
   </div>
 </footer>
+{% include search_modal.html %}
+<script>
+  window.SITE_SEARCH_URL = "{{ '/search.json' | relative_url }}";
+</script>
 <script src="{{ '/assets/js/main.js' | relative_url }}"></script>

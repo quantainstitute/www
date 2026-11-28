@@ -1,16 +1,21 @@
 # QuantaInstitute Website
 
-Official Jekyll website for **QuantaInstitute** — *Open research, tools, and publications on computation, data systems, and applied AI.*
+Official Jekyll website for **QuantaInstitute** (`quantainstitute.org`) — *Open research, tools, and publications on computation, data systems, and applied AI.*
 
-## Structure
+## Features
 
-* `assets/images/logo.png` & `assets/images/favicon.png` — Official QuantaInstitute emblem.
-* `assets/css/main.css` — Pure dark technical UI theme built around the emblem's Deep Navy (`#0f2744`) and Royal Blue (`#3667a6`) palette.
-* `research.html` & `_data/research_areas.yml` — Core research pillars (`Computation`, `Data Systems`, `Applied AI`).
-* `_tools/` — Open-source repositories (`quantainstitute/nexora`, `quantainstitute/notebooks-gallery`).
-* `_publications/` — Publications collection with MathJax and one-click BibTeX copy.
-* `_posts/` — Blog and research dispatches.
-* `.github/workflows/pages.yml` — Automated GitHub Pages build and deployment workflow.
+* **Transparent Brand Assets (`assets/images/`)**:
+  * `logo-dark.png` — Transparent dark-mode emblem optimized for obsidian surfaces without background framing.
+  * `logo.png` & `logo-original.png` — Transparent and original navy/blue emblem variants.
+  * `favicon.png` — Transparent geometric favicon.
+* **Bento Hero & Interactive Workspace**:
+  * Asymmetric hero layout with an interactive `repos` / `domains` workspace switcher and native transparent emblem centerpiece.
+* **Instant `Cmd+K` / `Ctrl+K` Search (`search.json`)**:
+  * Zero-dependency client-side search across tools, research areas, publications, and blog posts.
+* **Live GitHub Metadata Hydration**:
+  * Progressive enhancement on tool cards and detail pages pulling primary language, star count, and last push date from `api.github.com/repos/quantainstitute/*`.
+* **Automated CI & Link Checking (`.github/workflows/pages.yml`, `lychee.toml`)**:
+  * Builds and deploys to GitHub Pages with integrated `lychee` link verification.
 
 ## Local Development
 
